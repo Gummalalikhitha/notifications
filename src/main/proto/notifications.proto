@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.app.Notifications.grpc";
+
+service NotificationService {
+  rpc SendNotification (SendNotificationRequest) returns (NotificationResponse);
+  rpc Send (OtpSendContext) returns (OtpSendResponse);
+  rpc verify (OtpVerifyRequest) returns (OtpSendResponse);
+}
+
+enum NotificationStatus {
+  STATUS_UNKNOWN = 0;
+  SENT = 1;
+  READ = 2;
+  DELETED = 3;
+}
+
+message SendNotificationRequest {
+  int64 senderId = 1;
+  int64 receiverId = 2;
+  string title = 3;
+  string category = 4;
+  string notificationType = 5;
+  string message = 6;
+  string link = 7;
+}
+
+message NotificationResponse {
+  int64 id = 1;
+  int64 senderId = 2;
+  int64 receiverId = 3;
+  string title = 4;
+  string category = 5;
+  string notificationType = 6;
+  NotificationStatus notificationStatus = 7;
+  string message = 8;
+  string link = 9;
+  bool isRead = 10;
+  bool isStarred = 11;
+  bool isDeleted = 12;
+  string createdAt = 13;
+  string readAt = 14;
+  string deletedAt = 15;
+}
+
+enum OtpChannel {
+  OTP_CHANNEL_UNKNOWN = 0;
+  EMAIL = 1;
+  SMS = 2;
+  WHATSAPP = 3;
+}
+
+message OtpSendContext {
+  string email = 1;
+  string phoneNumber = 2;
+  string otpPurpose = 3;
+  OtpChannel channel = 4;
+}
+
+message OtpSendResponse {
+  string message = 1;
+  bool success = 2;
+}
+
+message OtpVerifyRequest {
+   string identifier=1;
+   string otp=2;
+   string otpPurpose=3;
+   OtpChannel channel=4;
+}

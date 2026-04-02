@@ -1,0 +1,39 @@
+//package com.app.Notifications.entity;
+//
+//public enum NotificationType {
+//    ORDER_PLACED,
+//    ORDER_CONFIRMED,
+//    ORDER_SHIPPED,
+//    ORDER_DELIVERED,
+//    ORDER_CANCELLED,
+//
+//    PAYMENT_SUCCESS,
+//    PAYMENT_FAILED,
+//    REFUND_INITIATED,
+//    REFUND_COMPLETED,
+//
+//    SHIPMENT_CREATED,
+//    SHIPMENT_IN_TRANSIT,
+//    SHIPMENT_DELIVERED,
+//
+//    RETURN_REQUESTED,
+//    RETURN_APPROVED,
+//    RETURN_REJECTED,
+//
+//    VENDOR_REGISTERED,
+//    VENDOR_APPROVED,
+//    VENDOR_NEW_ORDER,
+//    VENDOR_SETTLEMENT_PROCESSED,
+//
+//    PRODUCT_APPROVED,
+//    PRODUCT_REJECTED,
+//    PRODUCT_OUT_OF_STOCK,
+//
+//    STOCK_LOW,
+//
+//    NEW_OFFER,
+//    COUPON_AVAILABLE,
+//
+//    SYSTEM_ALERT
+//
+//}
